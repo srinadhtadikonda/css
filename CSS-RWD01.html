@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-rows: 100px 200px 50px;
+            grid-template-columns: 100px 1fr 1fr;
+            grid-template-areas:
+                "header header header"
+                "sidebar content content"
+                "footer footer footer";
+            gap: 10px;
+            background-color: lightgray;
+            padding: 10px;
+        }
+        .grid-item {
+            background-color: lightcoral;
+            padding: 20px;
+            text-align: center;
+        }
+        .header {
+            grid-area: header;
+        }
+        .sidebar {
+            grid-area: sidebar;
+        }
+        .content {
+            grid-area: content;
+        }
+        .footer {
+            grid-area: footer;
+        }
+
+        /* Responsive design for screens smaller than 768px */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "header"
+                    "content"
+                    "sidebar"
+                    "footer";
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid-container">
+        <div class="grid-item header">Header</div>
+        <div class="grid-item sidebar">Sidebar</div>
+        <div class="grid-item content">Content Area</div>
+        <div class="grid-item footer">Footer</div>
+    </div>
+</body>
+
+</html>
