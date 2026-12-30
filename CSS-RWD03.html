@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        /* Gallery container */
+        .gallery {
+            display: grid;
+            gap: 10px;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 4 columns in case of large screen */
+        @media (min-width: 600px) {
+            .gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* 1 column in case of small screen */
+        @media (max-width: 599px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Individual image items */
+        .gallery img {
+            width: 100%;
+            height: 100px; /* Set a same height for all images */
+            object-fit: fit; /* Ensure images fits the area */
+            display: block;
+            border-radius: 8px;
+            border: 3px solid #ccc; /* Default border color */
+            transition: all 0.3s ease;
+        }
+
+        /* Spanning the first image across two rows */
+        .gallery img:first-child {
+            grid-row: span 2;
+            height: 210px; /* Double the height of regular images */
+        }
+
+        /* Spanning the sixth image across two columns */
+        .gallery img:nth-child(6) {
+            grid-column: span 2;
+        }
+
+        /* Hover effect */
+        .gallery img:hover {
+            transform: scale(1.02);
+            border-color: #555 ; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gallery">
+        <img src="/w3css/images/w3css_pdfcover.jpg" alt="Gallery Image 1">
+        <img src="/css/images/html.png" alt="Gallery Image 2">
+        <img src="/css/images/css.png" alt="Gallery Image 3">
+        <img src="/css/images/html.png" alt="Gallery Image 4">
+        <img src="/css/images/css.png" alt="Gallery Image 5">
+        <img src="/html/images/logo.png" alt="Gallery Image 6">               
+    </div>
+</body>
+
+</html>
